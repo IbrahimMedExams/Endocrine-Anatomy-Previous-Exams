@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anatomy & Embryology of Endocrine System - Premium Dark Exam Simulator</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #090d16, #111827);
+            --accent-gradient: linear-gradient(90deg, #3b82f6, #10b981);
+            --bg-color: #0b0f19; /* خلفية داكنة فخمة ومريحة جداً للعين */
+            --card-bg: #111827; /* لون الكروت داكن متناسق */
+            --text-main: #f8fafc; /* نص أبيض ناصع ونقي */
+            --text-sub: #94a3b8; /* نص فرعي رمادي مريح */
+            --success: #10b981;
+            --error: #ef4444;
+            --border-subtle: #1f2937;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 40px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            direction: ltr;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* شريط الدعاء العلوي المثبت والمتميز بجماله المتناسق مع الوضع الداكن */
+        .global-prayer-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(90deg, #064e3b, #022c22);
+            color: #a7f3d0;
+            text-align: center;
+            padding: 12px 15px;
+            font-size: 15px;
+            font-weight: 700;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            border-bottom: 2px solid #10b981;
+            display: none;
+            direction: rtl;
+        }
+
+        /* شاشة البداية الحماسية */
+        #introScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gradient);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .intro-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 45px 35px;
+            border-radius: 24px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+            animation: scaleUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes scaleUp {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .intro-title {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            background: linear-gradient(90deg, #60a5fa, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .pulse-badge {
+            background: #ef4444;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: pulse 1.8s infinite;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .intro-prayer-box {
+            font-size: 20px;
+            font-weight: 600;
+            color: #a7f3d0;
+            margin: 30px 0;
+            min-height: 65px;
+            direction: rtl;
+            line-height: 1.7;
+            border-right: 4px solid #10b981;
+            padding-right: 15px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+        }
+
+        .start-btn {
+            background: var(--accent-gradient);
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 16px 45px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.35);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 15px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 35px rgba(59, 130, 246, 0.5);
+        }
+
+        /* حاوية الامتحان الرئيسية */
+        .wrapper {
+            margin-top: 85px;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .quiz-metrics {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1f2937;
+            padding: 16px 28px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-subtle);
+            font-weight: 600;
+            font-size: 15px;
+            color: #e2e8f0;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background-color: #374151;
+            border-radius: 3px;
+            margin-bottom: 35px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .question-card {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .question-card.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .question-text {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 25px;
+            line-height: 1.5;
+            letter-spacing: 0.3px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        /* تصميم الأزرار الجمالية والراقية للخيارات بالثيم الداكن */
+        .option-item {
+            background: #1f2937;
+            border: 2px solid #374151;
+            padding: 16px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            color: #cbd5e1;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        .option-item:hover {
+            background: #2d3748;
+            border-color: #3b82f6;
+            color: #60a5fa;
+            transform: translateX(4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .option-item.correct {
+            background-color: #064e3b !important;
+            border-color: var(--success) !important;
+            color: #a7f3d0 !important;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .option-item.incorrect {
+            background-color: #7f1d1d !important;
+            border-color: var(--error) !important;
+            color: #fca5a5 !important;
+            animation: shake 0.4s ease-in-out;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-4px); }
+            40%, 80% { transform: translateX(4px); }
+        }
+
+        /* تصميم صندوق التفسير والتعليق الطبي الداكن الأنيق */
+        .explanation-box {
+            background: linear-gradient(135deg, #064e3b, #022c22);
+            border-left: 5px solid var(--success);
+            padding: 22px;
+            border-radius: 8px;
+            margin-top: 25px;
+            display: none;
+            font-size: 15px;
+            color: #a7f3d0;
+            box-shadow: var(--shadow-sm);
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .explanation-box h4 {
+            margin: 0 0 6px 0;
+            font-size: 16px;
+            font-weight: 700;
+            color: #34d399;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 35px;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 24px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2563eb;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background-color: #4b5563;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #374151;
+        }
+
+        .btn-wrong-retake {
+            background: linear-gradient(135deg, #dc2626, #e11d48);
+            color: white;
+            margin-top: 15px;
+        }
+
+        .btn-wrong-retake:hover {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            box-shadow: 0 5px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .summary-panel {
+            text-align: center;
+            display: none;
+        }
+
+        .score-box {
+            font-size: 68px;
+            font-weight: 800;
+            color: #60a5fa;
+            margin: 20px 0;
+        }
+
+        /* أنيميشن المطر الفاخر: تتساقط النجوم والقلوب من فوق لتحت على كامل الصفحة بانسيابية */
+        .heart-particle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 24px;
+            z-index: 9999;
+            top: -40px; /* تبدأ من الحافة العلوية تماماً خارج الشاشة */
+            animation: globalCascadeDown 2.4s linear forwards;
+        }
+
+        @keyframes globalCascadeDown {
+            0% {
+                transform: translateY(0) scale(0.4) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.85;
+                transform: translateY(40px) scale(1) rotate(30deg);
+            }
+            100% {
+                transform: translateY(105vh) translateX(var(--x-move)) scale(1.2) rotate(var(--rot-move));
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="global-prayer-banner" id="globalPrayerBanner">
+    💡 تذكرني بدعوة حلوة بظهر الغيب بالتوفيق وتيسير الحال.. ربنا يكلل تعبنا كلنا بالنجاح والتفوق 💡
+</div>
+
+<div id="introScreen">
+    <div class="intro-card">
+        <div class="pulse-badge">Live Simulator Active</div>
+        <div class="intro-title">Endocrine Anatomy & Embryology</div>
+        <p style="color: #94a3b8; font-size: 16px; margin-top: 0;">Official Board-Style Assessment Environment</p>
+        
+        <div class="intro-prayer-box" id="introPrayerBox"></div>
+        
+        <button class="start-btn" onclick="launchExamEnvironment()">➔ Enter Examination</button>
+    </div>
+</div>
+
+<div class="wrapper" id="examWrapper" style="display: none;">
+    <div class="container">
+        <div class="quiz-metrics">
+            <span id="questionNum">Question 1 of 25</span>
+            <span id="scoreBadge">Score: 0</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBarFill"></div>
+        </div>
+
+        <div id="dynamicQuizContainer">
+            </div>
+
+        <div class="nav-footer">
+            <button class="btn btn-secondary" id="prevQuestionBtn" onclick="navigateQuestion(-1)" disabled>Previous</button>
+            <button class="btn btn-primary" id="nextQuestionBtn" onclick="navigateQuestion(1)">Next Question</button>
+        </div>
+
+        <div class="summary-panel" id="finalSummaryPanel">
+            <h2>🎉 Simulation Terminated!</h2>
+            <p id="summaryMessageText">Review your tactical score and parameters below.</p>
+            <div class="score-box" id="finalScoreDisplay">0 / 25</div>
+            <div style="display: flex; flex-direction: column; gap: 10px; max-width: 300px; margin: 0 auto;">
+                <button class="btn btn-primary" onclick="window.location.reload()">Restart Full Exam</button>
+                <button class="btn btn-wrong-retake" id="retakeWrongBtn" style="display: none;" onclick="startWrongQuestionsOnlyMode()">➔ Retake Wrong Questions Only</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const prayerText = "💚 لو الملف ده سهل عليكم أي حاجة، أتمنى تفتكروني بدعوة حلوة بظهر الغيب بالتوفيق وتيسير الحال.. ربنا يكلل تعبنا كلنا بالنجاح 💚";
+let textCharIdx = 0;
+
+// تشغيل أنيميشن الكتابة الفاخر للدعاء
+function playIntroTypewriter() {
+    if (textCharIdx < prayerText.length) {
+        document.getElementById("introPrayerBox").innerHTML += prayerText.charAt(textCharIdx);
+        textCharIdx++;
+        setTimeout(playIntroTypewriter, 45);
+    }
+}
+
+// الانتقال الفوري لبيئة الامتحان وإظهار شريط الدعاء العلوي المثبت
+function launchExamEnvironment() {
+    document.getElementById("introScreen").style.display = "none";
+    document.getElementById("globalPrayerBanner").style.display = "block";
+    document.getElementById("examWrapper").style.display = "block";
+    renderActiveQuizSet();
+}
+
+const masterExamSet = [
+    {
+        q: "1. The anterior pituitary arises embryologically as an:",
+        options: ["a- Chromaffin cells", "b- Primitive gut", "c- Primitive lung", "d- Invagination of the roof of the pharynx (Rathke's pouch)", "e- Ultimobranchial body"],
+        correct: 3,
+        rationale: "The anterior pituitary (adenohypophysis) develops embryologically from an upward invagination of the oral ectoderm from the roof of the primitive pharynx, known as Rathke's pouch."
+    },
+    {
+        q: "2. Which of the following consists of nerve tissue and down growth from hypothalamus?",
+        options: ["a- Anterior pituitary", "b- Posterior pituitary", "c- Thymus", "d- Adrenal"],
+        correct: 1,
+        rationale: "The posterior pituitary (neurohypophysis) develops as a downward extension of neuroectoderm from the floor of the diencephalon (hypothalamus), maintaining its neural tissue characteristics."
+    },
+    {
+        q: "3. What connects the hypothalamus to the pituitary gland?",
+        options: ["a- Infundibulum (Infundibular stalk)", "b- Corpus callosum", "c- Anterior", "d- Cerebral cortex"],
+        correct: 0,
+        rationale: "The pituitary gland is structurally connected to the hypothalamus via the infundibulum (pituitary stalk), which contains both nerve fibers and portal blood vessels."
+    },
+    {
+        q: "4. The hypothalamo-hypophyseal portal system is formed by:",
+        options: ["a- Branches of posterior cerebellar artery", "b- Inferior hypophyseal artery", "c- Hypophyseal portal veins", "d- Nerve cells of paraventricular nuclei", "e- Nerve cells of supraoptic nuclei"],
+        correct: 2,
+        rationale: "The portal system that functionally connects the hypothalamus to the anterior pituitary is formed by the hypophyseal portal veins, which transport releasing and inhibiting hormones."
+    },
+    {
+        q: "5. Which of the following structures is the arterial supply of pituitary gland?",
+        options: ["a- Dural venous sinuses", "b- Posterior cerebral artery", "c- Portal system", "d- Inferior hypophyseal arteries", "e- External carotid artery"],
+        correct: 3,
+        rationale: "The pituitary gland receives its arterial blood supply from the superior and inferior hypophyseal arteries, which are direct branches of the internal carotid artery."
+    },
+    {
+        q: "6. The pituitary gland lies in the:",
+        options: ["a- Insula", "b- Sella turcica", "c- Nasal fossa", "d- In front of the medulla oblongata", "e- Cavernous sinus"],
+        correct: 1,
+        rationale: "The pituitary gland is securely lodged within a bony depression of the sphenoid bone known as the sella turcica."
+    },
+    {
+        q: "7. The pituitary gland is related laterally to:",
+        options: ["a- Optic chiasma", "b- Infundibulum", "c- Cavernous sinus", "d- Basilar artery", "e- Sphenoid air sinus"],
+        correct: 2,
+        rationale: "Anatomically, the cavernous sinuses are paired dural venous sinuses located directly lateral to the sella turcica and the pituitary gland on both sides."
+    },
+    {
+        q: "8. The suprarenal gland receives its arterial supply from:",
+        options: ["a- Lumbar arteries", "b- Superior phrenic artery", "c- Gonadal artery", "d- Subcostal artery", "e- Aorta, inferior phrenic and renal arteries"],
+        correct: 4,
+        rationale: "Each adrenal gland receives a rich blood supply from three distinct sources: superior suprarenal arteries (from inferior phrenic), middle suprarenal artery (from abdominal aorta), and inferior suprarenal artery (from renal artery)."
+    },
+    {
+        q: "9. The blood supply to the adrenal glands is done through the branches of which artery?",
+        options: ["a- Femoral arteries", "b- Internal iliac arteries", "c- Renal arteries", "d- External iliac arteries", "e- Inferior vena cava"],
+        correct: 2,
+        rationale: "The renal arteries provide branches known as the inferior suprarenal arteries, which are a major source of blood supply to the adrenal glands."
+    },
+    {
+        q: "10. The suprarenal glands:",
+        options: ["a- The middle suprarenal artery arises from the renal artery", "b- Each gland is usually drained by a single vein"],
+        correct: 1,
+        rationale: "While the arterial supply to the adrenal glands is abundant (three separate arteries), the venous drainage is typically singular. The right suprarenal vein drains directly into the IVC, and the left drains into the left renal vein."
+    },
+    {
+        q: "11. The upper border of the pancreas is related to:",
+        options: ["a- Splenic artery", "b- Splenic vein", "c- Superior mesenteric artery", "d- Common bile duct", "e- Superior pancreaticoduodenal artery"],
+        correct: 0,
+        rationale: "The splenic artery follows a highly tortuous course along the superior border of the body and tail of the pancreas as it travels toward the spleen."
+    },
+    {
+        q: "12. Superior thyroid artery descends to the superior pole (or apex) of the thyroid gland. In its initial course, the artery accompanies a nerve which when approaching the apex passes deep to the gland. Which is this nerve related with the superior thyroid artery?",
+        options: ["a- External laryngeal nerve", "b- Internal laryngeal nerve", "c- Recurrent laryngeal nerve", "d- Superior laryngeal nerve", "e- Inferior laryngeal nerve"],
+        correct: 0,
+        rationale: "The superior thyroid artery is closely related to the external laryngeal nerve near its origin. Ligation of this artery at the superior pole must be done carefully to avoid nerve injury."
+    },
+    {
+        q: "13. Inferior thyroid artery after arising from the thyrocervical trunk runs above and medially towards the inferior pole (or base) of the thyroid gland. Near the base of the gland, the artery is closely related with a nerve. Which is this nerve related with the inferior thyroid artery close to the base?",
+        options: ["a- External laryngeal nerve", "b- Internal laryngeal nerve", "c- Superior laryngeal nerve", "d- Recurrent laryngeal nerve", "e- Inferior laryngeal nerve"],
+        correct: 3,
+        rationale: "The recurrent laryngeal nerve ascends in the tracheoesophageal groove and is intimately related to the inferior thyroid artery near the inferior pole of the thyroid gland."
+    },
+    {
+        q: "14. Inferior thyroid artery arises from:",
+        options: ["a- Brachiocephalic artery", "b- Subclavian artery", "c- Aorta", "d- Internal jugular artery"],
+        correct: 1,
+        rationale: "The inferior thyroid artery is a branch of the thyrocervical trunk, which itself arises from the first part of the subclavian artery."
+    },
+    {
+        q: "15. Where does the superior thyroid vein drain?",
+        options: ["a- Brachiocephalic vein", "b- External jugular vein", "c- Internal Jugular vein", "d- Subclavian vein"],
+        correct: 2,
+        rationale: "The superior and middle thyroid veins drain directly into the internal jugular vein, whereas the inferior thyroid veins typically drain into the brachiocephalic veins."
+    },
+    {
+        q: "16. Where does the inferior thyroid vein drain?",
+        options: ["a- External jugular vein", "b- Internal Jugular vein", "c- Subclavian vein"],
+        correct: 2,
+        rationale: "Anatomically, inferior thyroid veins primarily drain into the left brachiocephalic vein (which is formed by the union of the subclavian and internal jugular veins)."
+    },
+    {
+        q: "17. The thyroid consists of two lobes connected by a narrow isthmus which is related to tracheal ring. Which tracheal rings are generally related to isthmus?",
+        options: ["a- 1st and 2nd", "b- 2nd, 3rd and 4th", "c- 1st, 2nd and 3rd", "d- 2nd and 3rd"],
+        correct: 1,
+        rationale: "The isthmus of the thyroid gland crosses the midline and normally lies directly anterior to the 2nd, 3rd, and 4th tracheal rings."
+    },
+    {
+        q: "18. Regarding thyroid gland:",
+        options: ["a- Its isthmus lies on 5nd to 8th tracheal rings", "b- Its upper pole is related to recurrent laryngeal nerve", "c- It is drained by two pairs of veins", "d- Its lobes are related posteriorly to carotid sheath"],
+        correct: 3,
+        rationale: "The posterior surface of the thyroid lobes rests against the prevertebral fascia and laterally overlaps the carotid sheath and its contents (common carotid artery, internal jugular vein, and vagus nerve)."
+    },
+    {
+        q: "19. Concerning the parathyroid glands:",
+        options: ["a- They may lie in the inferior mediastinum", "b- Parathyroids IV are drawn caudally by the developing heart", "c- Those named superior are also called parathyroids III", "d- They develop from the primitive pharynx", "e- They develop from Rathke's pouch"],
+        correct: 0,
+        rationale: "Ectopic inferior parathyroid glands can occasionally be found in the inferior mediastinum due to their embryological descent alongside the thymus."
+    },
+    {
+        q: "20. Case Study: A patient undergoes a total thyroidectomy. Post-operatively, the patient presents with hoarseness of voice. The surgeon most likely injured a nerve that is closely related to the inferior thyroid artery near the lower pole of the thyroid gland. Which nerve is most likely injured?",
+        options: ["a- External laryngeal nerve", "b- Internal laryngeal nerve", "c- Recurrent laryngeal nerve", "d- Vagus nerve"],
+        correct: 2,
+        rationale: "The recurrent laryngeal nerve is intimately related to the inferior thyroid artery near the base (inferior pole) of the thyroid gland. It is at a high risk of injury during the surgical ligation of this artery, leading to vocal cord paralysis and hoarseness."
+    },
+    {
+        q: "21. Case Study: A 45-year-old woman is diagnosed with a large pituitary adenoma extending laterally from the sella turcica. She develops diplopia (double vision) and an inability to move her eye laterally. Compression of which anatomical structure located directly lateral to the pituitary gland is most likely responsible for these nerve deficits?",
+        options: ["a- Optic chiasma", "b- Cavernous sinus", "c- Sphenoid air sinus", "d- Diaphragma sellae"],
+        correct: 1,
+        rationale: "The cavernous sinuses are located immediately lateral to the pituitary gland. Lateral expansion of a pituitary tumor can compress the cranial nerves (III, IV, V1, V2, VI) passing through the cavernous sinus, leading to eye movement disorders."
+    },
+    {
+        q: "22. Case Study: During a surgical resection of a left adrenal tumor (adrenalectomy), the surgeon must carefully identify and ligate the primary venous drainage of the gland to prevent massive bleeding. Into which structure does the left suprarenal vein primarily drain?",
+        options: ["a- Inferior vena cava", "b- Left renal vein", "c- Splenic vein", "d- Left gonadal vein"],
+        correct: 1,
+        rationale: "Unlike the right suprarenal vein, which drains directly into the inferior vena cava (IVC) due to its proximity, the left suprarenal vein typically drains downward into the left renal vein before reaching the IVC."
+    },
+    {
+        q: "23. The main pancreatic duct (duct of Wirsung) joins the common bile duct to open into which specific part of the gastrointestinal tract?",
+        options: ["a- First part of the duodenum", "b- Second part of the duodenum", "c- Third part of the duodenum", "d- Jejunum"],
+        correct: 1,
+        rationale: "The main pancreatic duct unites with the common bile duct to form the hepatopancreatic ampulla (Ampulla of Vater), which opens on the summit of the major duodenal papilla located in the 2nd (descending) part of the duodenum."
+    },
+    {
+        q: "24. The superior thyroid artery, which supplies the upper pole of the thyroid gland, is a direct branch of which major blood vessel?",
+        options: ["a- Internal carotid artery", "b- External carotid artery", "c- Thyrocervical trunk", "d- Subclavian artery"],
+        correct: 1,
+        rationale: "The superior thyroid artery is the first anterior branch of the external carotid artery. (Note: The inferior thyroid artery is a branch of the thyrocervical trunk)."
+    },
+    {
+        q: "25. The inferior parathyroid glands (often referred to as Parathyroids III) develop embryologically from which of the following structures?",
+        options: ["a- Second pharyngeal pouch", "b- Third pharyngeal pouch", "c- Fourth pharyngeal pouch", "d- Ultimobranchial body"],
+        correct: 1,
+        rationale: "The inferior parathyroid glands develop from the endoderm of the third pharyngeal pouch (along with the thymus). Because the thymus descends further down into the thorax, it pulls the inferior parathyroids down with it, placing them below the superior ones (which develop from the fourth pouch)."
+    }
+];
+
+let activeQuestionsList = [...masterExamSet];
+let currentTrackIdx = 0;
+let sessionScore = 0;
+let trackingSelections = new Array(activeQuestionsList.length).fill(null);
+let wrongQuestionsIndices = [];
+
+function renderActiveQuizSet() {
+    const container = document.getElementById('dynamicQuizContainer');
+    container.innerHTML = '';
+    
+    activeQuestionsList.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = `question-card ${index === 0 ? 'active' : ''}`;
+        card.id = `q-card-${index}`;
+        
+        const qText = document.createElement('div');
+        qText.className = 'question-text';
+        qText.innerText = item.q;
+        card.appendChild(qText);
+        
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options-list';
+        
+        item.options.forEach((optionText, optionIndex) => {
+            const optionButton = document.createElement('button');
+            optionButton.className = 'option-item';
+            optionButton.innerText = optionText;
+            optionButton.onclick = (e) => processSelectedAnswer(index, optionIndex, e);
+            optionsDiv.appendChild(optionButton);
+        });
+        card.appendChild(optionsDiv);
+        
+        const explanationBoxElement = document.createElement('div');
+        explanationBoxElement.className = 'explanation-box';
+        explanationBoxElement.id = `explanation-box-${index}`;
+        explanationBoxElement.innerHTML = `<h4>💡 Rationale:</h4>${item.rationale}`;
+        card.appendChild(explanationBoxElement);
+        
+        container.appendChild(card);
+    });
+    updateInterfaceState();
+}
+
+function processSelectedAnswer(questionIndex, chosenIndex, event) {
+    if (trackingSelections[questionIndex] !== null) return;
+    
+    trackingSelections[questionIndex] = chosenIndex;
+    const currentQuestionData = activeQuestionsList[questionIndex];
+    const cardElement = document.getElementById(`q-card-${questionIndex}`);
+    const optionButtons = cardElement.querySelectorAll('.option-item');
+    const feedbackBox = document.getElementById(`explanation-box-${questionIndex}`);
+    
+    if (chosenIndex === currentQuestionData.correct) {
+        optionButtons[chosenIndex].classList.add('correct');
+        sessionScore++;
+        // تشغيل أنيميشن التساقط العلوي الأنيق (مطر النجوم والقلوب)
+        triggerTopToBottomCascade();
+    } else {
+        optionButtons[chosenIndex].classList.add('incorrect');
+        optionButtons[currentQuestionData.correct].classList.add('correct');
+        if (!wrongQuestionsIndices.includes(currentQuestionData)) {
+            wrongQuestionsIndices.push(currentQuestionData);
+        }
+    }
+    
+    document.getElementById('scoreBadge').innerText = `Score: ${sessionScore}`;
+    feedbackBox.style.display = 'block';
+}
+
+// دالة توليد تساقط عشوائي للنجوم والقلوب من الأعلى للأسفل على كامل الشاشة وبدون تكدس
+function triggerTopToBottomCascade() {
+    const cascadeGems = ['✨', '⭐', '❤️', '💖', '🌟', '💕', '💫'];
+    for (let i = 0; i < 22; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'heart-particle';
+        particle.innerText = cascadeGems[Math.floor(Math.random() * cascadeGems.length)];
+        
+        // توزيع أفقي عشوائي تماماً من 0% إلى 100% لمنع التكدس البصري
+        const randomLeft = Math.random() * 100;
+        particle.style.left = `${randomLeft}%`;
+        
+        // حساب انحراف أفقي ودوراني عشوائي ليعطي حركة طبيعية أثناء السقوط
+        const moveX = (Math.random() - 0.5) * 140;
+        const moveRot = (Math.random() - 0.5) * 540;
+        
+        particle.style.setProperty('--x-move', `${moveX}px`);
+        particle.style.setProperty('--rot-move', `${moveRot}deg`);
+        
+        // حجم عشوائي خفيف وتأخير زمني لتأثير بلوري رائع
+        particle.style.fontSize = `${Math.floor(Math.random() * 10) + 18}px`;
+        const randomDelay = Math.random() * 0.5;
+        particle.style.animationDelay = `${randomDelay}s`;
+        
+        document.body.appendChild(particle);
+        
+        // إزالة العنصر تلقائياً فور خروجه من الشاشة بالأسفل
+        setTimeout(() => { particle.remove(); }, 2400);
+    }
+}
+
+function navigateQuestion(direction) {
+    const currentlyActiveCard = document.getElementById(`q-card-${currentTrackIdx}`);
+    currentlyActiveCard.style.opacity = '0';
+    currentlyActiveCard.style.transform = 'translateY(-5px)';
+    
+    setTimeout(() => {
+        currentlyActiveCard.classList.remove('active');
+        currentTrackIdx += direction;
+        
+        if (currentTrackIdx >= activeQuestionsList.length) {
+            displayFinalSummaryReport();
+        } else {
+            const nextTargetCard = document.getElementById(`q-card-${currentTrackIdx}`);
+            nextTargetCard.classList.add('active');
+            setTimeout(() => {
+                nextTargetCard.style.opacity = '1';
+                nextTargetCard.style.transform = 'translateY(0)';
+            }, 50);
+            
+            document.getElementById('prevQuestionBtn').disabled = currentTrackIdx === 0;
+            if (currentTrackIdx === activeQuestionsList.length - 1) {
+                document.getElementById('nextQuestionBtn').innerText = 'Submit Assessment';
+            } else {
+                document.getElementById('nextQuestionBtn').innerText = 'Next Question';
+            }
+            updateInterfaceState();
+        }
+    }, 200);
+}
+
+function updateInterfaceState() {
+    document.getElementById('questionNum').innerText = `Question ${currentTrackIdx + 1} of ${activeQuestionsList.length}`;
+    const horizontalProgressPercent = (currentTrackIdx / activeQuestionsList.length) * 100;
+    document.getElementById('progressBarFill').style.width = `${horizontalProgressPercent}%`;
+}
+
+function displayFinalSummaryReport() {
+    document.getElementById('dynamicQuizContainer').style.display = 'none';
+    document.querySelector('.quiz-metrics').style.display = 'none';
+    document.querySelector('.progress-bar').style.display = 'none';
+    document.getElementById('prevQuestionBtn').style.display = 'none';
+    document.getElementById('nextQuestionBtn').style.display = 'none';
+    
+    document.getElementById('finalSummaryPanel').style.display = 'block';
+    document.getElementById('finalScoreDisplay').innerText = `${sessionScore} / ${activeQuestionsList.length}`;
+    
+    const retakeWrongBtn = document.getElementById('retakeWrongBtn');
+    if (wrongQuestionsIndices.length > 0) {
+        retakeWrongBtn.style.display = 'inline-block';
+        document.getElementById('summaryMessageText').innerText = `You have ${wrongQuestionsIndices.length} mistakes. Click below to target them directly!`;
+    } else {
+        retakeWrongBtn.style.display = 'none';
+        document.getElementById('summaryMessageText').innerText = "Incredible! Flawless execution. Perfect Score!";
+    }
+}
+
+function startWrongQuestionsOnlyMode() {
+    activeQuestionsList = [...wrongQuestionsIndices];
+    wrongQuestionsIndices = [];
+    currentTrackIdx = 0;
+    sessionScore = 0;
+    trackingSelections = new Array(activeQuestionsList.length).fill(null);
+    
+    document.getElementById('finalSummaryPanel').style.display = 'none';
+    document.getElementById('dynamicQuizContainer').style.display = 'block';
+    document.querySelector('.quiz-metrics').style.display = 'flex';
+    document.querySelector('.progress-bar').style.display = 'block';
+    document.getElementById('prevQuestionBtn').style.display = 'inline-block';
+    document.getElementById('nextQuestionBtn').style.display = 'inline-block';
+    document.getElementById('nextQuestionBtn').innerText = activeQuestionsList.length === 1 ? 'Submit Assessment' : 'Next Question';
+    document.getElementById('scoreBadge').innerText = `Score: 0`;
+    
+    renderActiveQuizSet();
+}
+
+window.onload = playIntroTypewriter;
+</script>
+
+</body>
+</html>
